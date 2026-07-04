@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第十課：Quel temps fait-il ? | 法語聽力探索之旅</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161e31;
+            --border-color: #1e2943;
+            --title-color: #ffffff;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-primary: #10b981; /* 極光綠 */
+            --accent-secondary: #6366f1; /* 靛藍 */
+            --accent-amber: #fbbf24; /* 琥珀色 */
+            --hover-bg: #1f2d4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* 固定頂部朗讀控制列 */
+        .sticky-tts-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(11, 15, 25, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .tts-bar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--title-color);
+        }
+
+        .tts-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .tts-btn {
+            background-color: var(--accent-secondary);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .tts-btn:hover {
+            background-color: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+        .tts-btn-secondary {
+            background-color: #334155;
+        }
+
+        .tts-btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        .tts-status-text {
+            font-size: 0.85rem;
+            color: var(--accent-amber);
+            font-weight: 500;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* 朗讀中高亮樣式 */
+        .reading-active {
+            background-color: rgba(251, 191, 36, 0.2) !important;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+            border-radius: 4px;
+            padding: 0 4px;
+            transition: all 0.2s ease;
+            color: #ffffff !important;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 頂部橫幅 */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(11, 15, 25, 0.95));
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .lesson-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--title-color);
+        }
+
+        /* 段落與卡片樣式 */
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        section:hover {
+            border-color: #2e3d60;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--title-color);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 1.4rem;
+            background-color: var(--accent-primary);
+            margin-right: 0.8rem;
+            border-radius: 3px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .highlight {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .phonetic {
+            font-family: 'Inter', monospace;
+            color: var(--accent-secondary);
+            background-color: rgba(99, 102, 241, 0.15);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* 喇叭播放按鈕 */
+        .speaker-btn {
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-left: 0.5rem;
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+        }
+
+        .speaker-btn:hover {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            transform: scale(1.15);
+        }
+
+        /* 發音與文法細節列表 */
+        .rule-block {
+            background-color: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid var(--accent-secondary);
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .rule-title {
+            font-weight: 700;
+            color: var(--title-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .example-list {
+            list-style: none;
+            margin-left: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .example-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 0.4rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .example-item:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .ex-fr {
+            font-weight: 700;
+            color: var(--accent-primary);
+            width: 180px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .ex-ipa {
+            width: 120px;
+            color: var(--accent-secondary);
+        }
+
+        .ex-zh {
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        /* 單字語法精解 */
+        .breakdown-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            background-color: rgba(30, 41, 59, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .breakdown-card:hover {
+            background-color: rgba(30, 41, 59, 0.7);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .breakdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .breakdown-word {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--title-color);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .breakdown-ipa {
+            color: var(--accent-secondary);
+            font-size: 0.95rem;
+        }
+
+        .breakdown-meaning {
+            color: var(--accent-amber);
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .breakdown-desc {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .breakdown-examples {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .breakdown-ex-item {
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Excel 對照表樣式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: rgba(22, 30, 49, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: rgba(30, 41, 59, 0.8);
+            font-weight: 700;
+            color: var(--title-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: var(--hover-bg);
+        }
+
+        .col-a {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--accent-primary);
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .col-b {
+            color: var(--text-primary);
+            width: 50%;
+        }
+
+        /* 複製提示按鈕 */
+        .copy-info {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
+            text-align: right;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 2rem;
+            }
+            .sticky-tts-bar {
+                padding: 0.6rem 0.8rem;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .tts-status-text {
+                margin: 0.3rem 0;
+            }
+            section {
+                padding: 1.2rem;
+            }
+            .ex-fr {
+                width: 100%;
+                margin-bottom: 0.1rem;
+            }
+            .ex-ipa {
+                width: 100%;
+                margin-bottom: 0.3rem;
+            }
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 固定頂部控制面板 -->
+<div class="sticky-tts-bar">
+    <div class="tts-bar-title">L10：Quel temps fait-il ?</div>
+    <div class="tts-controls">
+        <button id="btn-play-seq" class="tts-btn" onclick="toggleSequence()">▶ 一鍵朗讀全課</button>
+        <button id="btn-stop" class="tts-btn tts-btn-secondary" onclick="stopSequence()">⏹ 停止</button>
+    </div>
+    <div id="tts-status" class="tts-status-text">微軟Edge語音引擎就緒。</div>
+</div>
+
+<div class="container">
+    <!-- 頂部圖片橫幅 -->
+    <div class="banner">
+        <img src="images/lesson10_dialogue.png" alt="French Weather and Clothing Banner">
+        <div class="banner-overlay">
+            <span class="lesson-number"><span class="read-item" data-lang="zh">第十課</span></span>
+            <h1><span class="read-item" data-lang="fr">Quel temps fait-il ?</span></h1>
+        </div>
+    </div>
+
+    <!-- 課文導讀 -->
+    <section>
+        <h2><span class="read-item" data-lang="zh">課文導讀</span></h2>
+        <p>
+            <span class="read-item" data-lang="zh">在旅行中，隨時關注並詢問天氣是極為重要的日常。在本課中，我們將學習法語最經典的天氣詢問句，學會如何描述晴天、雨天、冷熱，並學習如何表達穿著（如大衣、雨傘），以便出門前做好相應的搭配。</span>
+        </p>
+        <div class="rule-block" style="border-left-color: var(--accent-primary);">
+            <div class="rule-title">🎧 <span class="read-item" data-lang="zh">聽力推敲指引</span></div>
+            <p style="margin-bottom: 0;">
+                <span class="read-item" data-lang="zh">請特別注意在聽天氣句型時，法文使用無人稱的代名詞 `Il`（在此不代表「他」），搭配動詞 `faire` 的變位 `fait`。當聽到 `beau` (晴朗)、`chaud` (熱) 或 `manteau` (大衣) 時，您是否聽到了發音完全相同的圓唇閉口音 [o]？另外，請對比 `fait` 與 `neige` 中開口元音 [ɛ] 的讀音特徵。</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- 核心發音規則 -->
+    <section>
+        <h2><span class="read-item" data-lang="zh">核心發音規則</span></h2>
+        <p><span class="read-item" data-lang="zh">學習法語中字母組合 `au`/`eau` 與 `ai`/`ei` 的發音規律，並在聽力中準確辨識它們。</span></p>
+
+        <!-- 規則 1 -->
+        <div class="rule-block">
+            <div class="rule-title"><span class="read-item" data-lang="zh">1. 字母組合 `au` 與 `eau` 的發音</span></div>
+            <p><span class="read-item" data-lang="zh">在法語中，字母組合 `au` 與 `eau` 一律發成圓唇閉口母音 [o]（嘴唇突出呈圓形，嘴角縮緊，類似國語的「歐」，但音更短而純淨）。</span></p>
+            
+            <div class="rule-title" style="font-size: 0.95rem; margin-top: 1rem; color: var(--accent-secondary);">💡 <span class="read-item" data-lang="zh">單字聽力跟讀練習：</span></div>
+            <ul class="example-list">
+                <li class="example-item">
+                    <span class="ex-fr">
+                        <span class="read-item" data-lang="fr">beau</span>
+                        <button class="speaker-btn" onclick="speakFrench('beau')" title="朗讀">🔊</button>
+                    </span>
+                    <span class="ex-ipa">/bo/</span>
+                    <span class="ex-zh"><span class="read-item" data-lang="zh">晴朗/美麗。`eau` 發 [o]。</span></span>
+                </li>
+                <li class="example-item">
+                    <span class="ex-fr">
+                        <span class="read-item" data-lang="fr">chaud</span>
+                        <button class="speaker-btn" onclick="speakFrench('chaud')" title="朗讀">🔊</button>
+                    </span>
+                    <span class="ex-ipa">/ʃo/</span>
+                    <span class="ex-zh"><span class="read-item" data-lang="zh">熱的。`ch` 發 [ʃ]，`aud` 發 [o]，尾音 d 不發音。</span></span>
+                </li>
+                <li class="example-item">
+                    <span class="ex-fr">
+                        <span class="read-item" data-lang="fr">manteau</span>
+                        <button class="speaker-btn" onclick="speakFrench('manteau')" title="朗讀">🔊</button>
+                    </span>
+                    <span class="ex-ipa">/mɑ̃to/</span>
+                    <span class="ex-zh"><span class="read-item" data-lang="zh">大衣。`an` 發鼻元音 [ɑ̃]，`teau` 發 [to]。</span></span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 規則 2 -->
+        <div class="rule-block">
+            <div class="rule-title"><span class="read-item" data-lang="zh">2. 字母組合 `ai` 與 `ei` 的發音</span></div>
+            <p><span class="read-item" data-lang="zh">字母組合 `ai` 與 `ei` 在法語中一律發開口音 [ɛ]（發音類似英文 bed 中的 e，嘴角微張，舌尖抵住下齒）。</span></p>
+            
+            <ul class="example-list">
+                <li class="example-item">
+                    <span class="ex-fr">
+                        <span class="read-item" data-lang="fr">fait</span>
+                        <button class="speaker-btn" onclick="speakFrench('fait')" title="朗讀">🔊</button>
+                    </span>
+                    <span class="ex-ipa">/fɛ/</span>
+                    <span class="ex-zh"><span class="read-item" data-lang="zh">做/天氣。`ai` 發 [ɛ] 音，尾音 t 不發音。</span></span>
+                </li>
+                <li class="example-item">
+                    <span class="ex-fr">
+                        <span class="read-item" data-lang="fr">neige</span>
+                        <button class="speaker-btn" onclick="speakFrench('neige')" title="朗讀">🔊</button>
+                    </span>
+                    <span class="ex-ipa">/nɛʒ/</span>
+                    <span class="ex-zh"><span class="read-item" data-lang="zh">下雪。`ei` 發 [ɛ] 音，`ge` 發濁輔音 [ʒ]。</span></span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 核心句型解析 -->
+    <section>
+        <h2><span class="read-item" data-lang="zh">核心句型與文法解析</span></h2>
+        <div style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; color: var(--accent-primary); background-color: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 8px;">
+            <span class="read-item" data-lang="zh">核心句型：</span>
+            <span class="read-item" data-lang="fr">Il fait... (天氣是...)</span>
+        </div>
+
+        <!-- 拆解 1 -->
+        <div class="breakdown-card">
+            <div class="breakdown-header">
+                <span class="breakdown-word">
+                    <span class="read-item" data-lang="fr">無人稱代名詞 Il 的天氣用法</span>
+                </span>
+            </div>
+            <div class="breakdown-meaning"><span class="read-item" data-lang="zh">在描述天氣、溫度或時間時，法語使用無人稱的 Il。</span></div>
+            <div class="breakdown-desc">
+                <span class="read-item" data-lang="zh">這裡的 `Il` 不代表任何具體的主體（如「他」），動詞使用 `faire` 的第三人稱單數 `fait`。後面接形容詞或名詞構成天氣表達：
+                <br>・天氣很好：`Il fait beau.`。
+                <br>・天氣很冷：`Il fait froid.`。
+                <br>・天氣很熱：`Il fait chaud.`。</span>
+            </div>
+        </div>
+
+        <!-- 拆解 2 -->
+        <div class="breakdown-card">
+            <div class="breakdown-header">
+                <span class="breakdown-word">
+                    <span class="read-item" data-lang="fr">穿戴動詞 mettre 現在式變位</span>
+                </span>
+            </div>
+            <div class="breakdown-meaning"><span class="read-item" data-lang="zh">動詞 mettre（穿、戴、放）在表達穿著衣物時最常用。</span></div>
+            <div class="breakdown-desc">
+                <span class="read-item" data-lang="zh">
+                其現在式單數人稱變化非常規律，字尾的 `s` 與 `t` 不發音：
+                <br>・我穿：`Je mets` /ʒə mɛ/。
+                <br>・你穿：`Tu mets` /ty mɛ/。
+                <br>・他/她穿：`Il/Elle met` /il mɛ/。
+                </span>
+            </div>
+            <div class="breakdown-examples">
+                <strong>📝 <span class="read-item" data-lang="zh">實例應用：</span></strong>
+                <div class="breakdown-ex-item">
+                    <span class="read-item" data-lang="fr">Je mets un manteau.</span>
+                    <button class="speaker-btn" onclick="speakFrench('Je mets un manteau.')" title="朗讀">🔊</button>
+                    <span style="margin-left: 1.5rem;" class="read-item" data-lang="zh">我穿一件大衣。</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Excel 對照表 -->
+    <section>
+        <h2><span class="read-item" data-lang="zh">課文對照表與單字表</span></h2>
+        <p><span class="read-item" data-lang="zh">以下為第十課的字彙與句子對照表，請點選以練習發音：</span></p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>第一欄：法語 (Column A)</th>
+                    <th>第二欄：中文翻譯 (Column B)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">faire</span>
+                        <button class="speaker-btn" onclick="speakFrench('faire')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">做/天氣形容（動詞原型）。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">fait</span>
+                        <button class="speaker-btn" onclick="speakFrench('fait')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">做/天氣形容（主詞 il）。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">temps</span>
+                        <button class="speaker-btn" onclick="speakFrench('temps')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">天氣/時間。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">beau</span>
+                        <button class="speaker-btn" onclick="speakFrench('beau')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">晴朗的/美麗的。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">chaud</span>
+                        <button class="speaker-btn" onclick="speakFrench('chaud')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">熱的。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">froid</span>
+                        <button class="speaker-btn" onclick="speakFrench('froid')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">冷的。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">pleut</span>
+                        <button class="speaker-btn" onclick="speakFrench('pleut')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">下雨。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">neige</span>
+                        <button class="speaker-btn" onclick="speakFrench('neige')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">下雪。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">soleil</span>
+                        <button class="speaker-btn" onclick="speakFrench('soleil')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">太陽。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">vent</span>
+                        <button class="speaker-btn" onclick="speakFrench('vent')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">風。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">manteau</span>
+                        <button class="speaker-btn" onclick="speakFrench('manteau')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">大衣。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">parapluie</span>
+                        <button class="speaker-btn" onclick="speakFrench('parapluie')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">雨傘。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">mettre</span>
+                        <button class="speaker-btn" onclick="speakFrench('mettre')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">穿/戴/放（動詞原型）。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">mets</span>
+                        <button class="speaker-btn" onclick="speakFrench('mets')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">穿/戴/放（主詞 je/tu）。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">met</span>
+                        <button class="speaker-btn" onclick="speakFrench('met')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">穿/戴/放（主詞 il/elle）。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">saison</span>
+                        <button class="speaker-btn" onclick="speakFrench('saison')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">季節。</span></td>
+                </tr>
+                <!-- 句子 -->
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Quel temps fait-il ?</span>
+                        <button class="speaker-btn" onclick="speakFrench('Quel temps fait-il ?')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">天氣怎麼樣？</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Il fait beau.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Il fait beau.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">天氣晴朗。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Il fait chaud.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Il fait chaud.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">天氣炎熱。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Il fait froid.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Il fait froid.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">天氣寒冷。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Il pleut aujourd'hui.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Il pleut aujourd'hui.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">今天下雨。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Il y a du soleil.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Il y a du soleil.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">有陽光。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Je mets un manteau.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Je mets un manteau.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">我穿一件大衣。</span></td>
+                </tr>
+                <tr>
+                    <td class="col-a">
+                        <span class="read-item" data-lang="fr">Prends un parapluie.</span>
+                        <button class="speaker-btn" onclick="speakFrench('Prends un parapluie.')" title="播放發音">🔊</button>
+                    </td>
+                    <td class="col-b"><span class="read-item" data-lang="zh">帶一把傘吧。</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="copy-info">提示：若需要匯入您的 App，請前往 [lesson10.xlsx](file:///d:/Jack/法語學習/lesson10.xlsx) 獲取乾淨的表格。</div>
+    </section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const synth = window.speechSynthesis;
+    let frenchVoice = null;
+    let chineseVoice = null;
+    let playlist = [];
+    let currentIndex = -1;
+    let isPlayingSequence = false;
+    
+    let frRate = 0.9;
+    let zhRate = 1.0; 
+    
+    let currentUtterance = null;
+    let ttsTimeout = null;
+    let activeUtterances = [];
+
+    function wakeUpAudio() {
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+                const ctx = new AudioContext();
+                const oscillator = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                gainNode.gain.setValueAtTime(0, ctx.currentTime);
+                oscillator.start(0);
+                oscillator.stop(0.02);
+            }
+        } catch (e) {}
+    }
+
+    function clearTTSState() {
+        if (currentUtterance) {
+            currentUtterance.onend = null;
+            currentUtterance.onerror = null;
+            currentUtterance = null;
+        }
+        if (ttsTimeout) {
+            clearTimeout(ttsTimeout);
+            ttsTimeout = null;
+        }
+        activeUtterances = [];
+    } 
+
+    const btnPlaySeq = document.getElementById('btn-play-seq');
+    const ttsStatus = document.getElementById('tts-status');
+
+    function loadVoices() {
+        const voices = synth.getVoices();
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        let settings = {
+            frVoice: urlParams.get('frVoice') ? decodeURIComponent(urlParams.get('frVoice')) : null,
+            zhVoice: urlParams.get('zhVoice') ? decodeURIComponent(urlParams.get('zhVoice')) : null,
+            frSpeed: urlParams.get('frSpeed') ? decodeURIComponent(urlParams.get('frSpeed')) : null,
+            zhSpeed: urlParams.get('zhSpeed') ? decodeURIComponent(urlParams.get('zhSpeed')) : null
+        };
+        
+        if (!settings.frVoice) {
+            try {
+                if (window.parent && typeof window.parent.getAppVoiceSettings === 'function') {
+                    const pSettings = window.parent.getAppVoiceSettings();
+                    if (pSettings.frVoice) settings = pSettings;
+                } else {
+                    settings.frVoice = localStorage.getItem('app_fr_voice');
+                    settings.zhVoice = localStorage.getItem('app_zh_voice');
+                    settings.frSpeed = localStorage.getItem('app_fr_speed');
+                    settings.zhSpeed = localStorage.getItem('app_zh_speed');
+                }
+            } catch(e) {}
+        }
+
+        if (settings.frSpeed) frRate = parseFloat(settings.frSpeed);
+        if (settings.zhSpeed) zhRate = parseFloat(settings.zhSpeed);
+
+        if (settings.frVoice) {
+            frenchVoice = voices.find(v => v.name === settings.frVoice) || null;
+        } else {
+            frenchVoice = voices.find(v => v.lang.startsWith('fr') && v.name.includes('Microsoft') && v.name.includes('Online')) ||
+                          voices.find(v => v.lang.startsWith('fr') && v.name.includes('Microsoft')) ||
+                          voices.find(v => v.lang.startsWith('fr-')) || null;
+        }
+        
+        if (settings.zhVoice) {
+            chineseVoice = voices.find(v => v.name === settings.zhVoice) || null;
+        } else {
+            chineseVoice = voices.find(v => (v.lang === 'zh-TW' || v.lang === 'zh-HK') && v.name.includes('Microsoft') && v.name.includes('Online')) ||
+                           voices.find(v => v.lang === 'zh-TW' && v.name.includes('Microsoft')) ||
+                           voices.find(v => v.lang === 'zh-TW') || null;
+        }
+                       
+        if (frenchVoice || chineseVoice) {
+            updateStatus("語音引擎與設定已載入。");
+        }
+    }
+    
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+    }
+    setTimeout(loadVoices, 100);
+
+    window.speakFrench = function(text) {
+        wakeUpAudio();
+        stopSequence();
+        clearTTSState();
+        synth.cancel();
+        
+        updateStatus(`播放單句：${text}`);
+        const utter = new SpeechSynthesisUtterance(text);
+        currentUtterance = utter;
+        activeUtterances.push(utter);
+        if (frenchVoice) utter.voice = frenchVoice;
+        utter.lang = 'fr-FR';
+        utter.rate = frRate;
+        
+        setTimeout(() => {
+            synth.speak(utter);
+        }, 100);
+    };
+
+    function buildPlaylist() {
+        playlist = [];
+        const elements = document.querySelectorAll('.read-item');
+        elements.forEach((el, index) => {
+            const text = el.innerText.trim();
+            if (!text) return; 
+            
+            const lang = el.getAttribute('data-lang') || 'zh';
+            playlist.push({
+                index: playlist.length,
+                element: el,
+                text: text,
+                lang: lang
+            });
+            
+            const pIndex = playlist.length - 1;
+            
+            el.style.cursor = 'pointer';
+            el.title = '點擊從此處開始朗讀';
+            el.onclick = (e) => {
+                e.stopPropagation();
+                wakeUpAudio();
+                clearTTSState();
+                synth.cancel();
+                if (playlist.length === 0) buildPlaylist();
+                currentIndex = pIndex;
+                isPlayingSequence = true;
+                if(btnPlaySeq) btnPlaySeq.innerHTML = '⏸ 暫停';
+                speakNext();
+            };
+        });
+    }
+    
+    buildPlaylist();
+
+    function speakNext() {
+        if (!isPlayingSequence || currentIndex >= playlist.length) {
+            stopSequence();
+            return;
+        }
+
+        const item = playlist[currentIndex];
+        
+        playlist.forEach(p => p.element.classList.remove('reading-active'));
+        item.element.classList.add('reading-active');
+        
+        item.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        let textToSpeak = item.text;
+        if (item.lang === 'zh') {
+            textToSpeak = '   ' + textToSpeak; 
+        }
+
+        const utter = new SpeechSynthesisUtterance(textToSpeak);
+        currentUtterance = utter;
+        activeUtterances.push(utter);
+        if (activeUtterances.length > 20) activeUtterances.shift();
+        
+        if (item.lang === 'fr') {
+            if (frenchVoice) utter.voice = frenchVoice;
+            utter.lang = 'fr-FR';
+            utter.rate = frRate;
+            updateStatus(`正在朗讀 (法語)：${item.text}`);
+        } else {
+            if (chineseVoice) utter.voice = chineseVoice;
+            utter.lang = 'zh-TW';
+            utter.rate = zhRate; 
+            updateStatus(`正在朗讀 (中文)：${item.text}`);
+        }
+
+        utter.onend = () => {
+            if (!isPlayingSequence) return;
+            
+            let delay = 600;
+            const textTrimmed = item.text.trim();
+            const lastChar = textTrimmed.slice(-1);
+            
+            const isEndPunct = /[。！？…\.!\?：:，,]/.test(lastChar);
+            
+            if (!isEndPunct) {
+                delay = 100; 
+            } else if (playlist[currentIndex + 1] && playlist[currentIndex + 1].lang !== item.lang) {
+                delay = 800; 
+            }
+            
+            ttsTimeout = setTimeout(() => {
+                currentIndex++;
+                speakNext();
+            }, delay);
+        };
+
+        utter.onerror = (e) => {
+            console.error("TTS error:", e);
+            if (!isPlayingSequence) return;
+            ttsTimeout = setTimeout(() => {
+                currentIndex++;
+                speakNext();
+            }, 600);
+        };
+
+        setTimeout(() => {
+            if (isPlayingSequence) synth.speak(utter);
+        }, 100);
+    }
+
+    window.toggleSequence = function() {
+        wakeUpAudio();
+        if (!isPlayingSequence) {
+            if (currentIndex > -1 && currentIndex < playlist.length && synth.paused) {
+                synth.resume();
+                isPlayingSequence = true;
+                btnPlaySeq.innerHTML = '⏸ 暫停';
+                updateStatus("繼續朗讀課文...");
+                return;
+            }
+
+            clearTTSState();
+            synth.cancel();
+            if (playlist.length === 0) buildPlaylist();
+            if (playlist.length === 0) return;
+            
+            isPlayingSequence = true;
+            if (currentIndex < 0 || currentIndex >= playlist.length) {
+                currentIndex = 0;
+            }
+            
+            btnPlaySeq.innerHTML = '⏸ 暫停';
+            speakNext();
+        } else {
+            if (synth.speaking && !synth.paused) {
+                synth.pause();
+                isPlayingSequence = false;
+                btnPlaySeq.innerHTML = '▶ 繼續';
+                updateStatus("朗讀已暫停");
+            }
+        }
+    };
+
+    window.stopSequence = function() {
+        clearTTSState();
+        synth.cancel();
+        isPlayingSequence = false;
+        currentIndex = -1;
+        playlist.forEach(p => p.element.classList.remove('reading-active'));
+        btnPlaySeq.innerHTML = '▶ 一鍵朗讀全課';
+        updateStatus("朗讀已停止。");
+    };
+
+    function updateStatus(text) {
+        if (ttsStatus) ttsStatus.textContent = text;
+    }
+});
+</script>
+</body>
+</html>

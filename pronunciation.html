@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>發音入門：法語發音指南 | 法語聽力探索之旅</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161e31;
+            --border-color: #1e2943;
+            --title-color: #ffffff;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-primary: #10b981; /* 極光綠 */
+            --accent-secondary: #6366f1; /* 靛藍 */
+            --accent-amber: #fbbf24; /* 琥珀色 */
+            --hover-bg: #1f2d4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* 固定頂部朗讀控制列 */
+        .sticky-tts-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(11, 15, 25, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .tts-bar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--title-color);
+        }
+
+        .tts-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .tts-btn {
+            background-color: var(--accent-secondary);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .tts-btn:hover {
+            background-color: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+        .tts-btn-secondary {
+            background-color: #334155;
+        }
+
+        .tts-btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        .tts-status-text {
+            font-size: 0.85rem;
+            color: var(--accent-amber);
+            font-weight: 500;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* 朗讀中高亮樣式 */
+        .reading-active {
+            background-color: rgba(251, 191, 36, 0.2) !important;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+            border-radius: 4px;
+            padding: 0 4px;
+            transition: all 0.2s ease;
+            color: #ffffff !important;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 頁面標題區 */
+        .header-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* 分類標籤頁切換 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--hover-bg);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.1);
+        }
+
+        /* 音標卡片網格 */
+        .phonetics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .phonetic-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem 0;
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 0.8rem;
+            color: var(--title-color);
+        }
+
+        .phonetic-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .phonetic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            border-color: #2e3d5e;
+        }
+
+        .phonetic-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.8rem;
+        }
+
+        .symbol-badge {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            padding: 0.2rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .symbol-badge:hover {
+            background: var(--accent-primary);
+            color: var(--bg-color);
+        }
+
+        .pronounce-method {
+            flex: 1;
+            margin-left: 1.5rem;
+        }
+
+        .method-title {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .method-desc {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-top: 0.1rem;
+        }
+
+        .spelling-rules {
+            font-size: 0.85rem;
+            color: #38bdf8; /* 改為亮藍色以作區隔 */
+            font-weight: 600;
+            margin-top: 0.3rem;
+            display: block;
+        }
+
+        /* 字母發音醒目色彩 */
+        .hl {
+            color: var(--accent-amber);
+            font-weight: 800;
+        }
+
+        /* 範例表格 */
+        .examples-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .examples-table th, .examples-table td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(30, 41, 67, 0.5);
+        }
+
+        .examples-table th {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .word-cell {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .word-cell:hover {
+            color: var(--accent-amber);
+            text-decoration: underline;
+        }
+
+        .ipa-cell {
+            font-family: 'Inter', sans-serif;
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .translation-cell {
+            color: var(--text-secondary);
+        }
+
+        .play-icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-icon-btn:hover {
+            color: var(--accent-amber);
+            transform: scale(1.1);
+        }
+
+        /* 隱藏未選取的分類 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 手動播放按鈕 */
+        .btn-play-card-all {
+            background-color: #1e293b;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-play-card-all:hover {
+            background-color: var(--hover-bg);
+            border-color: var(--accent-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<!-- 固定頂部朗讀控制列 -->
+<div class="sticky-tts-bar">
+    <div class="tts-bar-title">🔊 法語發音播放器</div>
+    <div id="tts-status" class="tts-status-text">語音引擎準備中...</div>
+    <div class="tts-controls">
+        <button id="btn-play-seq" class="tts-btn" onclick="toggleSequence()">▶ 一鍵朗讀全頁</button>
+        <button class="tts-btn tts-btn-secondary" onclick="stopSequence()">⏹ 停止</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header-section">
+        <h1 class="header-title">法語發音指南</h1>
+        <p class="header-subtitle">法語音標（IPA）發音方法與常見單字範例</p>
+    </div>
+
+    <!-- 分類標籤 -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCategory('all')">全部音標</button>
+        <button class="tab-btn" onclick="filterCategory('oral')">口腔元音 (11)</button>
+        <button class="tab-btn" onclick="filterCategory('nasal')">鼻化元音 (4)</button>
+        <button class="tab-btn" onclick="filterCategory('semi')">半元音 (3)</button>
+        <button class="tab-btn" onclick="filterCategory('consonant')">輔音 (18)</button>
+    </div>
+
+    <div class="phonetics-grid">
+        
+        <!-- ================= 口腔元音 ================= -->
+        <div class="category-group" data-category="oral">
+            <h2 class="phonetic-section-title">口腔元音 (Voyelles orales)</h2>
+            
+            <!-- [i] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="i" title="點擊播放 [i] 音">[i]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">雙唇扁平呈微笑狀，舌尖緊抵下齒，發音類似中文的「一」，但發音更緊繃、口形不變。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：i, y, î</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('lit')">l<span class="hl">i</span>t</td>
+                            <td class="ipa-cell">[li]</td>
+                            <td class="translation-cell read-item" data-lang="zh">床</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('lit')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('stylo')">st<span class="hl">y</span>lo</td>
+                            <td class="ipa-cell">[stilo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">筆</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('stylo')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('île')"><span class="hl">î</span>le</td>
+                            <td class="ipa-cell">[il]</td>
+                            <td class="translation-cell read-item" data-lang="zh">島嶼</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('île')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ami')">am<span class="hl">i</span></td>
+                            <td class="ipa-cell">[ami]</td>
+                            <td class="translation-cell read-item" data-lang="zh">朋友</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ami')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('midi')">m<span class="hl">i</span>d<span class="hl">i</span></td>
+                            <td class="ipa-cell">[midi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">中午</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('midi')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [e] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="été" title="點擊播放">[e]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">舌尖抵下齒，嘴角向兩邊拉開，開口度介於 [i] 與 [ɛ] 之間。類似中文「欸」音，但嘴角更扁平。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：é, er, ez</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('été')"><span class="hl">é</span>t<span class="hl">é</span></td>
+                            <td class="ipa-cell">[ete]</td>
+                            <td class="translation-cell read-item" data-lang="zh">夏天</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('été')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('parler')">parl<span class="hl">er</span></td>
+                            <td class="ipa-cell">[parle]</td>
+                            <td class="translation-cell read-item" data-lang="zh">說話</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('parler')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nez')">n<span class="hl">ez</span></td>
+                            <td class="ipa-cell">[ne]</td>
+                            <td class="translation-cell read-item" data-lang="zh">鼻子</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nez')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bébé')">b<span class="hl">é</span>b<span class="hl">é</span></td>
+                            <td class="ipa-cell">[bebe]</td>
+                            <td class="translation-cell read-item" data-lang="zh">嬰兒</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bébé')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('café')">caf<span class="hl">é</span></td>
+                            <td class="ipa-cell">[kafe]</td>
+                            <td class="translation-cell read-item" data-lang="zh">咖啡</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('café')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ɛ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="elle" title="點擊播放">[ɛ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">舌尖抵下齒，雙唇扁平，開口度大於 [e]，類似英文 "bed" 中的 e 發音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：è, ê, ai, ei, e</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('mère')">m<span class="hl">è</span>re</td>
+                            <td class="ipa-cell">[mɛr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">母親</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('mère')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fête')">f<span class="hl">ê</span>te</td>
+                            <td class="ipa-cell">[fɛt]</td>
+                            <td class="translation-cell read-item" data-lang="zh">節日 / 派對</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fête')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('lait')">l<span class="hl">ai</span>t</td>
+                            <td class="ipa-cell">[lɛ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">牛奶</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('lait')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('reine')">r<span class="hl">ei</span>ne</td>
+                            <td class="ipa-cell">[rɛn]</td>
+                            <td class="translation-cell read-item" data-lang="zh">女王</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('reine')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('merci')">m<span class="hl">e</span>rci</td>
+                            <td class="ipa-cell">[mɛrsi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">謝謝</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('merci')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [a] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="a" title="點擊播放">[a]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">開口度大，舌頭自然平放，發音類似中文的「啊」，但位置更偏前。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：a, à, â</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ami')"><span class="hl">a</span>mi</td>
+                            <td class="ipa-cell">[ami]</td>
+                            <td class="translation-cell read-item" data-lang="zh">朋友</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ami')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('là')">l<span class="hl">à</span></td>
+                            <td class="ipa-cell">[la]</td>
+                            <td class="translation-cell read-item" data-lang="zh">在那裡</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('là')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pâte')">p<span class="hl">â</span>te</td>
+                            <td class="ipa-cell">[pat]</td>
+                            <td class="translation-cell read-item" data-lang="zh">麵糰 / 麵食</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pâte')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chat')">ch<span class="hl">a</span>t</td>
+                            <td class="ipa-cell">[ʃa]</td>
+                            <td class="translation-cell read-item" data-lang="zh">貓</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chat')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('papa')">p<span class="hl">a</span>p<span class="hl">a</span></td>
+                            <td class="ipa-cell">[papa]</td>
+                            <td class="translation-cell read-item" data-lang="zh">爸爸</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('papa')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [y] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="u" title="點擊播放">[y]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">發音部位同 [i]，但雙唇用力收圓並向前突出，類似中文的「ㄩ」（魚）。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：u, û, eu</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('tu')">t<span class="hl">u</span></td>
+                            <td class="ipa-cell">[ty]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('tu')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('sur')">s<span class="hl">u</span>r</td>
+                            <td class="ipa-cell">[syr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">在...之上</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('sur')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('eu')"><span class="hl">eu</span></td>
+                            <td class="ipa-cell">[y]</td>
+                            <td class="translation-cell read-item" data-lang="zh">有（avoir的過去分詞）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('eu')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('rue')">r<span class="hl">u</span>e</td>
+                            <td class="ipa-cell">[ry]</td>
+                            <td class="translation-cell read-item" data-lang="zh">街道</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('rue')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('salut')">sal<span class="hl">u</span>t</td>
+                            <td class="ipa-cell">[saly]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你好 / 再見</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('salut')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ø] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="eux" title="點擊播放">[ø]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">嘴型如同發 [e]，但雙唇向前突出收圓，類似於「喔」與「欸」的混合。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：eu, œu</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('peu')">p<span class="hl">eu</span></td>
+                            <td class="ipa-cell">[pø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">少</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('peu')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('deux')">d<span class="hl">eu</span>x</td>
+                            <td class="ipa-cell">[dø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">二</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('deux')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bleu')">bl<span class="hl">eu</span></td>
+                            <td class="ipa-cell">[blø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">藍色</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bleu')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vœu')">v<span class="hl">œu</span></td>
+                            <td class="ipa-cell">[vø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">願望</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vœu')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('jeu')">j<span class="hl">eu</span></td>
+                            <td class="ipa-cell">[ʒø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">遊戲</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('jeu')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [œ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="heure" title="點擊播放">[œ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">嘴型如同發 [ɛ]，但雙唇向前突出收圓，發音開口度大於 [ø]。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：eu, œu</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fleur')">fl<span class="hl">eu</span>r</td>
+                            <td class="ipa-cell">[flœr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">花</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fleur')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('sœur')">s<span class="hl">œu</span>r</td>
+                            <td class="ipa-cell">[sœr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">姐妹</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('sœur')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('heure')">h<span class="hl">eu</span>re</td>
+                            <td class="ipa-cell">[œr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">小時 / 時間</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('heure')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('beurre')">b<span class="hl">eu</span>rre</td>
+                            <td class="ipa-cell">[bœr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">奶油</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('beurre')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('jeune')">j<span class="hl">eu</span>ne</td>
+                            <td class="ipa-cell">[ʒœn]</td>
+                            <td class="translation-cell read-item" data-lang="zh">年輕的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('jeune')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ə] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="le" title="點擊播放">[ə]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">中性央元音（俗稱「弱化 e」），口形與 [ø] 相似但肌肉完全放鬆，短促。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：e</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('le')">l<span class="hl">e</span></td>
+                            <td class="ipa-cell">[lə]</td>
+                            <td class="translation-cell read-item" data-lang="zh">這（陽性單數冠詞）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('le')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('me')">m<span class="hl">e</span></td>
+                            <td class="ipa-cell">[mə]</td>
+                            <td class="translation-cell read-item" data-lang="zh">我（受格）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('me')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('te')">t<span class="hl">e</span></td>
+                            <td class="ipa-cell">[tə]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你（受格）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('te')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ce')">c<span class="hl">e</span></td>
+                            <td class="ipa-cell">[sə]</td>
+                            <td class="translation-cell read-item" data-lang="zh">這（指示代名詞）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ce')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('petit')">p<span class="hl">e</span>tit</td>
+                            <td class="ipa-cell">[pəti]</td>
+                            <td class="translation-cell read-item" data-lang="zh">小的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('petit')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [u] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="ou" title="點擊播放">[u]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">雙唇用力收圓並向前突出，舌頭向後縮，發音類似中文的「烏」，但更緊繃。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：ou, où, oû</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('tout')">t<span class="hl">ou</span>t</td>
+                            <td class="ipa-cell">[tu]</td>
+                            <td class="translation-cell read-item" data-lang="zh">全部</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('tout')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vous')">v<span class="hl">ou</span>s</td>
+                            <td class="ipa-cell">[vu]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你們 / 您</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vous')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nous')">n<span class="hl">ou</span>s</td>
+                            <td class="ipa-cell">[nu]</td>
+                            <td class="translation-cell read-item" data-lang="zh">我們</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nous')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('où')"><span class="hl">où</span></td>
+                            <td class="ipa-cell">[u]</td>
+                            <td class="translation-cell read-item" data-lang="zh">哪裡</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('où')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('goût')">g<span class="hl">oû</span>t</td>
+                            <td class="ipa-cell">[gu]</td>
+                            <td class="translation-cell read-item" data-lang="zh">味道 / 興趣</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('goût')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [o] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="eau" title="點擊播放">[o]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">雙唇收圓突出，開口度小，類似中文「喔」，但口形維持圓形，不發成雙元音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：o, ô, au, eau</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vélo')">vél<span class="hl">o</span></td>
+                            <td class="ipa-cell">[velo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">腳踏車</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vélo')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('tôt')">t<span class="hl">ô</span>t</td>
+                            <td class="ipa-cell">[to]</td>
+                            <td class="translation-cell read-item" data-lang="zh">早</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('tôt')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chaud')">ch<span class="hl">au</span>d</td>
+                            <td class="ipa-cell">[ʃo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">熱的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chaud')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('beau')">b<span class="hl">eau</span></td>
+                            <td class="ipa-cell">[bo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">美麗的 / 帥的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('beau')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('rose')">r<span class="hl">o</span>se</td>
+                            <td class="ipa-cell">[roz]</td>
+                            <td class="translation-cell read-item" data-lang="zh">玫瑰花 / 粉紅色</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('rose')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ɔ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="homme" title="點擊播放">[ɔ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">雙唇收圓，開口度大於 [o]，類似英文 "more" 中的 o 發音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：o, au</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bol')">b<span class="hl">o</span>l</td>
+                            <td class="ipa-cell">[bɔl]</td>
+                            <td class="translation-cell read-item" data-lang="zh">碗</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bol')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('porte')">p<span class="hl">o</span>rte</td>
+                            <td class="ipa-cell">[pɔrt]</td>
+                            <td class="translation-cell read-item" data-lang="zh">門</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('porte')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('homme')">h<span class="hl">o</span>mme</td>
+                            <td class="ipa-cell">[ɔm]</td>
+                            <td class="translation-cell read-item" data-lang="zh">男人</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('homme')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pomme')">p<span class="hl">o</span>mme</td>
+                            <td class="ipa-cell">[pɔm]</td>
+                            <td class="translation-cell read-item" data-lang="zh">蘋果</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pomme')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('Paul')">P<span class="hl">au</span>l</td>
+                            <td class="ipa-cell">[pɔl]</td>
+                            <td class="translation-cell read-item" data-lang="zh">保羅（人名）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('Paul')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- ================= 鼻化元音 ================= -->
+        <div class="category-group" data-category="nasal">
+            <h2 class="phonetic-section-title">鼻化元音 (Voyelles nasales)</h2>
+            
+            <!-- [ɛ̃] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="vin" title="點擊播放">[ɛ̃]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">發音部位同 [ɛ]，但發音時軟腭下垂，讓氣流同時從口腔和鼻腔流出。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：in, im, ain, ein, ien</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vin')">v<span class="hl">in</span></td>
+                            <td class="ipa-cell">[vɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">葡萄酒</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vin')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('simple')">s<span class="hl">im</span>ple</td>
+                            <td class="ipa-cell">[sɛ̃pl]</td>
+                            <td class="translation-cell read-item" data-lang="zh">簡單的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('simple')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pain')">p<span class="hl">ain</span></td>
+                            <td class="ipa-cell">[pɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">麵包</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pain')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('plein')">pl<span class="hl">ein</span></td>
+                            <td class="ipa-cell">[plɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">滿的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('plein')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bien')">b<span class="hl">ien</span></td>
+                            <td class="ipa-cell">[bjɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">好</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bien')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ɑ̃] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="an" title="點擊播放">[ɑ̃]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">發音部位同 [a]，但發音時軟腭下垂，讓氣流同時從口腔和鼻腔流出，開口大。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：an, am, en, em</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ans')"><span class="hl">an</span>s</td>
+                            <td class="ipa-cell">[ɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">年歲</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ans')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chambre')">ch<span class="hl">am</span>bre</td>
+                            <td class="ipa-cell">[ʃɑ̃br]</td>
+                            <td class="translation-cell read-item" data-lang="zh">房間</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chambre')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vent')">v<span class="hl">en</span>t</td>
+                            <td class="ipa-cell">[vɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">風</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vent')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('temps')">t<span class="hl">em</span>ps</td>
+                            <td class="ipa-cell">[tɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">時間 / 天氣</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('temps')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('grand')">gr<span class="hl">an</span>d</td>
+                            <td class="ipa-cell">[grɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">高大的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('grand')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ɔ̃] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="bon" title="點擊播放">[ɔ̃]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">發音部位同 [o]，但發音時軟腭下垂，讓氣流同時從口腔和鼻腔流出，雙唇收圓。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：on, om</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bon')">b<span class="hl">on</span></td>
+                            <td class="ipa-cell">[bɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">好的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bon')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pont')">p<span class="hl">on</span>t</td>
+                            <td class="ipa-cell">[pɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">橋</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pont')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nom')">n<span class="hl">om</span></td>
+                            <td class="ipa-cell">[nɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">名字 / 姓氏</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nom')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('son')">s<span class="hl">on</span></td>
+                            <td class="ipa-cell">[sɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">聲音</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('son')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ballon')">ball<span class="hl">on</span></td>
+                            <td class="ipa-cell">[balɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">氣球 / 球</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ballon')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [œ̃] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="un" title="點擊播放">[œ̃]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">發音部位同 [œ]，但發音時軟腭下垂，讓氣流同時從口腔和鼻腔流出（現代法語常發為 [ɛ̃]）。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：un, um</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('un')"><span class="hl">un</span></td>
+                            <td class="ipa-cell">[œ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">一個（陽性不定冠詞）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('un')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('parfum')">parf<span class="hl">um</span></td>
+                            <td class="ipa-cell">[parfœ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">香水</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('parfum')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('lundi')">l<span class="hl">un</span>di</td>
+                            <td class="ipa-cell">[lœ̃di]</td>
+                            <td class="translation-cell read-item" data-lang="zh">星期一</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('lundi')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chacun')">chac<span class="hl">un</span></td>
+                            <td class="ipa-cell">[ʃakœ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">每個人</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chacun')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('commun')">comm<span class="hl">un</span></td>
+                            <td class="ipa-cell">[kɔmœ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">共同的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('commun')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- ================= 半元音 ================= -->
+        <div class="category-group" data-category="semi">
+            <h2 class="phonetic-section-title">半元音 (Semi-voyelles)</h2>
+            
+            <!-- [j] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="yeux" title="點擊播放">[j]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">由 [i] 向後方元音過渡，發音類似英文 "yes" 中的 y。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：i, ill, il, y</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ciel')">c<span class="hl">i</span>el</td>
+                            <td class="ipa-cell">[sjɛl]</td>
+                            <td class="translation-cell read-item" data-lang="zh">天空</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ciel')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('soleil')">sole<span class="hl">il</span></td>
+                            <td class="ipa-cell">[sɔlɛj]</td>
+                            <td class="translation-cell read-item" data-lang="zh">太陽</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('soleil')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fille')">f<span class="hl">ill</span>e</td>
+                            <td class="ipa-cell">[fij]</td>
+                            <td class="translation-cell read-item" data-lang="zh">女孩 / 女兒</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fille')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('yeux')"><span class="hl">y</span>eux</td>
+                            <td class="ipa-cell">[jø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">眼睛（複數）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('yeux')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bien')">b<span class="hl">i</span>en</td>
+                            <td class="ipa-cell">[bjɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">好</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bien')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [w] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="oui" title="點擊播放">[w]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">由 [u] 向後方元音迅速過渡，發音類似英文 "wet" 中的 w。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：ou, oi, oy</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('oui')"><span class="hl">ou</span>i</td>
+                            <td class="ipa-cell">[wi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">是的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('oui')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('noir')">n<span class="hl">oi</span>r</td>
+                            <td class="ipa-cell">[nwar]</td>
+                            <td class="translation-cell read-item" data-lang="zh">黑色的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('noir')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('oiseau')"><span class="hl">oi</span>seau</td>
+                            <td class="ipa-cell">[wazo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">鳥</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('oiseau')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('loi')">l<span class="hl">oi</span></td>
+                            <td class="ipa-cell">[lwa]</td>
+                            <td class="translation-cell read-item" data-lang="zh">法律</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('loi')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('royal')">r<span class="hl">oy</span>al</td>
+                            <td class="ipa-cell">[rwajal]</td>
+                            <td class="translation-cell read-item" data-lang="zh">皇家的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('royal')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ɥ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="lui" title="點擊播放">[ɥ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">由 [y] 向後方元音迅速過渡，口形極圓，為法語獨特發音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：u</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('lui')">l<span class="hl">u</span>i</td>
+                            <td class="ipa-cell">[lɥi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">他</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('lui')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nuit')">n<span class="hl">u</span>it</td>
+                            <td class="ipa-cell">[nɥi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">夜晚</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nuit')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('huit')">h<span class="hl">u</span>it</td>
+                            <td class="ipa-cell">[ɥit]</td>
+                            <td class="translation-cell read-item" data-lang="zh">八</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('huit')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fruit')">fr<span class="hl">u</span>it</td>
+                            <td class="ipa-cell">[frɥi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">水果</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fruit')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('cuisine')">c<span class="hl">u</span>isine</td>
+                            <td class="ipa-cell">[kɥizin]</td>
+                            <td class="translation-cell read-item" data-lang="zh">廚房 / 烹飪</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('cuisine')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- ================= 輔音 ================= -->
+        <div class="category-group" data-category="consonant">
+            <h2 class="phonetic-section-title">輔音 (Consonnes)</h2>
+            
+            <!-- [p] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="p" title="點擊播放">[p]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">清輔音。雙唇緊閉阻礙氣流，突然打開，不振動聲帶（不送氣）。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：p, pp</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('papa')"><span class="hl">p</span>a<span class="hl">p</span>a</td>
+                            <td class="ipa-cell">[papa]</td>
+                            <td class="translation-cell read-item" data-lang="zh">爸爸</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('papa')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pomme')"><span class="hl">p</span>omme</td>
+                            <td class="ipa-cell">[pɔm]</td>
+                            <td class="translation-cell read-item" data-lang="zh">蘋果</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pomme')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pain')"><span class="hl">p</span>ain</td>
+                            <td class="ipa-cell">[pɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">麵包</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pain')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('pour')"><span class="hl">p</span>our</td>
+                            <td class="ipa-cell">[pur]</td>
+                            <td class="translation-cell read-item" data-lang="zh">為了</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('pour')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('grippe')">gri<span class="hl">pp</span>e</td>
+                            <td class="ipa-cell">[grip]</td>
+                            <td class="translation-cell read-item" data-lang="zh">流感</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('grippe')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [b] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="b" title="點擊播放">[b]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">濁輔音。雙唇緊閉阻礙氣流，突然打開，需要振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：b, bb</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bon')"><span class="hl">b</span>on</td>
+                            <td class="ipa-cell">[bɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">好的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bon')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bébé')"><span class="hl">b</span>é<span class="hl">b</span>é</td>
+                            <td class="ipa-cell">[bebe]</td>
+                            <td class="translation-cell read-item" data-lang="zh">嬰兒</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bébé')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('beau')"><span class="hl">b</span>eau</td>
+                            <td class="ipa-cell">[bo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">美麗的 / 帥的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('beau')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bus')"><span class="hl">b</span>us</td>
+                            <td class="ipa-cell">[bys]</td>
+                            <td class="translation-cell read-item" data-lang="zh">公車</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bus')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('abbé')">a<span class="hl">bb</span>é</td>
+                            <td class="ipa-cell">[abe]</td>
+                            <td class="translation-cell read-item" data-lang="zh">修道院長</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('abbé')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [t] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="t" title="點擊播放">[t]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">清輔音。舌尖抵住上齒，氣流突然爆破而出，不振動聲帶（不送氣）。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：t, tt, th</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('table')"><span class="hl">t</span>able</td>
+                            <td class="ipa-cell">[tabl]</td>
+                            <td class="translation-cell read-item" data-lang="zh">桌子</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('table')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('tu')"><span class="hl">t</span>u</td>
+                            <td class="ipa-cell">[ty]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('tu')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('patte')">pa<span class="hl">tt</span>e</td>
+                            <td class="ipa-cell">[pat]</td>
+                            <td class="translation-cell read-item" data-lang="zh">（動物的）爪子</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('patte')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('thé')"><span class="hl">th</span>é</td>
+                            <td class="ipa-cell">[te]</td>
+                            <td class="translation-cell read-item" data-lang="zh">茶</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('thé')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('train')"><span class="hl">t</span>rain</td>
+                            <td class="ipa-cell">[trɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">火車</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('train')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [d] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="d" title="點擊播放">[d]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">濁輔音。舌尖抵住上齒，氣流突然爆破而出，需要振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：d</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('deux')"><span class="hl">d</span>eux</td>
+                            <td class="ipa-cell">[dø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">二</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('deux')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('dans')"><span class="hl">d</span>ans</td>
+                            <td class="ipa-cell">[dɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">在...裡面</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('dans')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('midi')">mi<span class="hl">d</span>i</td>
+                            <td class="ipa-cell">[midi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">中午</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('midi')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('dame')"><span class="hl">d</span>ame</td>
+                            <td class="ipa-cell">[dam]</td>
+                            <td class="translation-cell read-item" data-lang="zh">女士</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('dame')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('dent')"><span class="hl">d</span>ent</td>
+                            <td class="ipa-cell">[dɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">牙齒</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('dent')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [k] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="k" title="點擊播放">[k]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">清輔音。舌根抬起抵住軟腭阻礙氣流，突然打開，不振動聲帶（不送氣）。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：c, k, qu, ch</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('café')"><span class="hl">c</span>afé</td>
+                            <td class="ipa-cell">[kafe]</td>
+                            <td class="translation-cell read-item" data-lang="zh">咖啡</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('café')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('kilo')"><span class="hl">k</span>ilo</td>
+                            <td class="ipa-cell">[kilo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">公斤</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('kilo')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('qui')"><span class="hl">qu</span>i</td>
+                            <td class="ipa-cell">[ki]</td>
+                            <td class="translation-cell read-item" data-lang="zh">誰</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('qui')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('écho')">é<span class="hl">ch</span>o</td>
+                            <td class="ipa-cell">[eko]</td>
+                            <td class="translation-cell read-item" data-lang="zh">回音</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('écho')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('sac')">sa<span class="hl">c</span></td>
+                            <td class="ipa-cell">[sak]</td>
+                            <td class="translation-cell read-item" data-lang="zh">包包</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('sac')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [g] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="g" title="點擊播放">[g]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">濁輔音。舌根抬起抵住軟腭阻礙氣流，突然打開，需要振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：g, gu</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('gare')"><span class="hl">g</span>are</td>
+                            <td class="ipa-cell">[gar]</td>
+                            <td class="translation-cell read-item" data-lang="zh">火車站</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('gare')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('grand')"><span class="hl">g</span>rand</td>
+                            <td class="ipa-cell">[grɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">高大的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('grand')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('gauche')"><span class="hl">g</span>auche</td>
+                            <td class="ipa-cell">[goʃ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">左邊</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('gauche')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('gâteau')"><span class="hl">g</span>âteau</td>
+                            <td class="ipa-cell">[gato]</td>
+                            <td class="translation-cell read-item" data-lang="zh">蛋糕</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('gâteau')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('guide')"><span class="hl">gu</span>ide</td>
+                            <td class="ipa-cell">[gid]</td>
+                            <td class="translation-cell read-item" data-lang="zh">導遊 / 指南</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('guide')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [f] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="f" title="點擊播放">[f]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">清摩擦音。上齒輕觸下唇，氣流從縫隙摩擦而出，不振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：f, ff, ph</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fête')"><span class="hl">f</span>ête</td>
+                            <td class="ipa-cell">[fɛt]</td>
+                            <td class="translation-cell read-item" data-lang="zh">節日</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fête')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('offre')">o<span class="hl">ff</span>re</td>
+                            <td class="ipa-cell">[ɔfr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">提供 / 出價</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('offre')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('photo')"><span class="hl">ph</span>oto</td>
+                            <td class="ipa-cell">[foto]</td>
+                            <td class="translation-cell read-item" data-lang="zh">照片</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('photo')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fleur')"><span class="hl">f</span>leur</td>
+                            <td class="ipa-cell">[flœr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">花</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fleur')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('fille')"><span class="hl">f</span>ille</td>
+                            <td class="ipa-cell">[fij]</td>
+                            <td class="translation-cell read-item" data-lang="zh">女孩</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('fille')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [v] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="v" title="點擊播放">[v]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">濁摩擦音。上齒輕觸下唇，氣流從縫隙摩擦而出，需要振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：v, w</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vous')"><span class="hl">v</span>ous</td>
+                            <td class="ipa-cell">[vu]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你們 / 您</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vous')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vent')"><span class="hl">v</span>ent</td>
+                            <td class="ipa-cell">[vɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">風</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vent')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('vélo')"><span class="hl">v</span>élo</td>
+                            <td class="ipa-cell">[velo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">腳踏車</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('vélo')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('valise')"><span class="hl">v</span>alise</td>
+                            <td class="ipa-cell">[valiz]</td>
+                            <td class="translation-cell read-item" data-lang="zh">行李箱</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('valise')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('wagon')"><span class="hl">w</span>agon</td>
+                            <td class="ipa-cell">[vagɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">車廂（火車）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('wagon')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [s] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="s" title="點擊播放">[s]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">清摩擦音。舌尖抵下齒，上下齒緊對，氣流從舌尖與齒齦間流出，不振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：s, ss, c, ç, t</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('salut')"><span class="hl">s</span>alut</td>
+                            <td class="ipa-cell">[saly]</td>
+                            <td class="translation-cell read-item" data-lang="zh">你好 / 再見</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('salut')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('tasse')">ta<span class="hl">ss</span>e</td>
+                            <td class="ipa-cell">[tas]</td>
+                            <td class="translation-cell read-item" data-lang="zh">杯子</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('tasse')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ce')"><span class="hl">c</span>e</td>
+                            <td class="ipa-cell">[sə]</td>
+                            <td class="translation-cell read-item" data-lang="zh">這</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ce')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('garçon')">gar<span class="hl">ç</span>on</td>
+                            <td class="ipa-cell">[garsɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">男孩</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('garçon')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nation')">na<span class="hl">t</span>ion</td>
+                            <td class="ipa-cell">[nasjɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">國家</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nation')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [z] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="z" title="點擊播放">[z]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">濁摩擦音。舌頭位置同 [s]，氣流發出時摩擦並振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：z, s</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('rose')">ro<span class="hl">s</span>e</td>
+                            <td class="ipa-cell">[roz]</td>
+                            <td class="translation-cell read-item" data-lang="zh">玫瑰花 / 粉紅色</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('rose')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('valise')">vali<span class="hl">s</span>e</td>
+                            <td class="ipa-cell">[valiz]</td>
+                            <td class="translation-cell read-item" data-lang="zh">行李箱</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('valise')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('zèbre')"><span class="hl">z</span>èbre</td>
+                            <td class="ipa-cell">[zɛbr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">斑馬</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('zèbre')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('zéro')"><span class="hl">z</span>éro</td>
+                            <td class="ipa-cell">[zero]</td>
+                            <td class="translation-cell read-item" data-lang="zh">零</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('zéro')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('oiseau')">oi<span class="hl">s</span>eau</td>
+                            <td class="ipa-cell">[wazo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">鳥</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('oiseau')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ʃ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="ch" title="點擊播放">[ʃ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">清摩擦音。雙唇微向前突出收圓，舌尖抬起，發出類似英文 "sh" 的聲音，不振動聲帶。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：ch, sh</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chat')"><span class="hl">ch</span>at</td>
+                            <td class="ipa-cell">[ʃa]</td>
+                            <td class="translation-cell read-item" data-lang="zh">貓</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chat')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chaud')"><span class="hl">ch</span>aud</td>
+                            <td class="ipa-cell">[ʃo]</td>
+                            <td class="translation-cell read-item" data-lang="zh">熱的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chaud')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('cheveux')"><span class="hl">ch</span>eux</td>
+                            <td class="ipa-cell">[ʃøvø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">頭髮</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('cheveux')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('chacun')"><span class="hl">ch</span>acun</td>
+                            <td class="ipa-cell">[ʃakœ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">每個人</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('chacun')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('shampooing')"><span class="hl">sh</span>ampooing</td>
+                            <td class="ipa-cell">[ʃɑ̃puɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">洗髮精</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('shampooing')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ʒ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="j" title="點擊播放">[ʒ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">濁摩擦音。發音部位與 [ʃ] 相同，但發音時聲帶需要振動，類似英文 "measure" 中 s 的音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：j, g</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('jour')"><span class="hl">j</span>our</td>
+                            <td class="ipa-cell">[ʒur]</td>
+                            <td class="translation-cell read-item" data-lang="zh">日子</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('jour')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('jeune')"><span class="hl">j</span>eune</td>
+                            <td class="ipa-cell">[ʒœn]</td>
+                            <td class="translation-cell read-item" data-lang="zh">年輕的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('jeune')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('rouge')">rou<span class="hl">g</span>e</td>
+                            <td class="ipa-cell">[ruʒ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">紅色的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('rouge')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('singe')">sin<span class="hl">g</span>e</td>
+                            <td class="ipa-cell">[sɛ̃ʒ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">猴子</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('singe')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('jambe')"><span class="hl">j</span>ambe</td>
+                            <td class="ipa-cell">[ʒɑ̃b]</td>
+                            <td class="translation-cell read-item" data-lang="zh">腿</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('jambe')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [l] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="l" title="點擊播放">[l]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">舌邊音。舌尖抵住上齒齦，氣流從舌頭雙側流出，聲帶振動。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：l, ll</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('lit')"><span class="hl">l</span>it</td>
+                            <td class="ipa-cell">[li]</td>
+                            <td class="translation-cell read-item" data-lang="zh">床</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('lit')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('livre')"><span class="hl">l</span>ivre</td>
+                            <td class="ipa-cell">[livr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">書本</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('livre')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('lait')"><span class="hl">l</span>ait</td>
+                            <td class="ipa-cell">[lɛ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">牛奶</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('lait')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('elle')">e<span class="hl">ll</span>e</td>
+                            <td class="ipa-cell">[ɛl]</td>
+                            <td class="translation-cell read-item" data-lang="zh">她</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('elle')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bleu')">b<span class="hl">l</span>eu</td>
+                            <td class="ipa-cell">[blø]</td>
+                            <td class="translation-cell read-item" data-lang="zh">藍色</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bleu')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [r] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="r" title="點擊播放">[r]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">小舌音（法語特色音）。舌尖抵下齒，舌後部抬起，小舌在流出的氣流中顫動或摩擦，聲帶振動。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：r, rr</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('rue')"><span class="hl">r</span>ue</td>
+                            <td class="ipa-cell">[ry]</td>
+                            <td class="translation-cell read-item" data-lang="zh">街道</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('rue')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('terre')">te<span class="hl">rr</span>e</td>
+                            <td class="ipa-cell">[tɛr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">土地 / 地球</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('terre')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('robe')"><span class="hl">r</span>obe</td>
+                            <td class="ipa-cell">[rɔb]</td>
+                            <td class="translation-cell read-item" data-lang="zh">洋裝 / 連身裙</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('robe')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('grand')">g<span class="hl">r</span>and</td>
+                            <td class="ipa-cell">[grɑ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">高大的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('grand')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('merci')">me<span class="hl">r</span>ci</td>
+                            <td class="ipa-cell">[mɛrsi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">謝謝</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('merci')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [m] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="m" title="點擊播放">[m]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">雙唇鼻音。雙唇閉合阻礙口腔氣流，軟腭下垂，氣流從鼻腔流出，聲帶振動。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：m, mm</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('mère')"><span class="hl">m</span>ère</td>
+                            <td class="ipa-cell">[mɛr]</td>
+                            <td class="translation-cell read-item" data-lang="zh">母親</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('mère')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('me')"><span class="hl">m</span>e</td>
+                            <td class="ipa-cell">[mə]</td>
+                            <td class="translation-cell read-item" data-lang="zh">我（受格）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('me')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('homme')">ho<span class="hl">mm</span>e</td>
+                            <td class="ipa-cell">[ɔm]</td>
+                            <td class="translation-cell read-item" data-lang="zh">男人</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('homme')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('midi')"><span class="hl">m</span>idi</td>
+                            <td class="ipa-cell">[midi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">中午</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('midi')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('main')"><span class="hl">m</span>ain</td>
+                            <td class="ipa-cell">[mɛ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">手</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('main')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [n] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="n" title="點擊播放">[n]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">舌尖齒齦鼻音。舌尖抵住上齒齦阻礙口腔氣流，氣流從鼻腔流出，聲帶振動。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：n, nn</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nous')"><span class="hl">n</span>ous</td>
+                            <td class="ipa-cell">[nu]</td>
+                            <td class="translation-cell read-item" data-lang="zh">我們</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nous')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('bonne')">bo<span class="hl">nn</span>e</td>
+                            <td class="ipa-cell">[bɔn]</td>
+                            <td class="translation-cell read-item" data-lang="zh">好的（陰性）</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('bonne')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nuit')"><span class="hl">n</span>uit</td>
+                            <td class="ipa-cell">[nɥi]</td>
+                            <td class="translation-cell read-item" data-lang="zh">夜晚</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nuit')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('nom')"><span class="hl">n</span>om</td>
+                            <td class="ipa-cell">[nɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">名字 / 姓氏</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('nom')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('net')"><span class="hl">n</span>et</td>
+                            <td class="ipa-cell">[nɛt]</td>
+                            <td class="translation-cell read-item" data-lang="zh">乾淨的 / 清晰的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('net')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ɲ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="magnifique" title="點擊播放">[ɲ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">硬腭鼻音。舌面抬起貼住硬腭阻礙口腔氣流，氣流從鼻腔流出，類似 "ny" 音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：gn</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('montagne')">monta<span class="hl">gn</span>e</td>
+                            <td class="ipa-cell">[mɔ̃taɲ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">山</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('montagne')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('espagne')">espa<span class="hl">gn</span>e</td>
+                            <td class="ipa-cell">[ɛspaɲ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">西班牙</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('espagne')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('ligne')">li<span class="hl">gn</span>e</td>
+                            <td class="ipa-cell">[liɲ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">線條</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('ligne')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('magnifique')">ma<span class="hl">gn</span>ifique</td>
+                            <td class="ipa-cell">[maɲifik]</td>
+                            <td class="translation-cell read-item" data-lang="zh">極好的 / 華麗的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('magnifique')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('mignon')">mi<span class="hl">gn</span>on</td>
+                            <td class="ipa-cell">[miɲɔ̃]</td>
+                            <td class="translation-cell read-item" data-lang="zh">可愛的</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('mignon')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- [ŋ] -->
+            <div class="phonetic-card">
+                <div class="phonetic-card-header">
+                    <div class="symbol-badge read-item" data-lang="fr" data-speak="parking" title="點擊播放">[ŋ]</div>
+                    <div class="pronounce-method">
+                        <div class="method-title">發音方法</div>
+                        <div class="method-desc read-item" data-lang="zh">軟腭鼻音。法語中主要出現於外來語結尾 (如 -ing)，發音類似中文「昂」或「鶯」的尾音。</div>
+                        <span class="spelling-rules read-item" data-lang="zh">常見拼寫：ing</span>
+                    </div>
+                    <button class="btn-play-card-all" onclick="playCard(this)">播放此卡</button>
+                </div>
+                <table class="examples-table">
+                    <thead>
+                        <tr>
+                            <th>單字 (點擊播放)</th>
+                            <th>音標</th>
+                            <th>中文翻譯</th>
+                            <th>播放</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('camping')">camp<span class="hl">ing</span></td>
+                            <td class="ipa-cell">[kɑ̃piŋ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">露營</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('camping')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('parking')">park<span class="hl">ing</span></td>
+                            <td class="ipa-cell">[parkiŋ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">停車場</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('parking')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('shopping')">shopp<span class="hl">ing</span></td>
+                            <td class="ipa-cell">[ʃɔpiŋ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">購物</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('shopping')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('jogging')">jogg<span class="hl">ing</span></td>
+                            <td class="ipa-cell">[dʒɔgiŋ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">慢跑</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('jogging')" title="播放">▶</button></td>
+                        </tr>
+                        <tr>
+                            <td class="word-cell read-item" data-lang="fr" onclick="speakFrench('meeting')">meet<span class="hl">ing</span></td>
+                            <td class="ipa-cell">[mitiŋ]</td>
+                            <td class="translation-cell read-item" data-lang="zh">會議</td>
+                            <td><button class="play-icon-btn" onclick="speakFrench('meeting')" title="播放">▶</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let playlist = [];
+    let currentIndex = -1;
+    let isPlayingSequence = false;
+    let ttsTimeout = null;
+    let currentUtterance = null;
+    let activeUtterances = [];
+
+    let frenchVoice = null;
+    let chineseVoice = null;
+    let frRate = 0.9;
+    let zhRate = 1.0;
+
+    const synth = window.speechSynthesis;
+    const btnPlaySeq = document.getElementById('btn-play-seq');
+    const ttsStatus = document.getElementById('tts-status');
+
+    // 瀏覽器解鎖音訊 (iOS Safari / Mobile Chrome 等)
+    function wakeUpAudio() {
+        if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+            } catch (e) {}
+        }
+    }
+
+    function clearTTSState() {
+        if (currentUtterance) {
+            currentUtterance.onend = null;
+            currentUtterance.onerror = null;
+            currentUtterance = null;
+        }
+        if (ttsTimeout) {
+            clearTimeout(ttsTimeout);
+            ttsTimeout = null;
+        }
+        activeUtterances = [];
+    }
+
+    // 載入音訊角色與速度設定
+    function loadVoices() {
+        const voices = synth.getVoices();
+        const urlParams = new URLSearchParams(window.location.search);
+        let settings = {
+            frVoice: urlParams.get('frVoice') ? decodeURIComponent(urlParams.get('frVoice')) : null,
+            zhVoice: urlParams.get('zhVoice') ? decodeURIComponent(urlParams.get('zhVoice')) : null,
+            frSpeed: urlParams.get('frSpeed') ? decodeURIComponent(urlParams.get('frSpeed')) : null,
+            zhSpeed: urlParams.get('zhSpeed') ? decodeURIComponent(urlParams.get('zhSpeed')) : null
+        };
+
+        if (!settings.frVoice) {
+            try {
+                if (window.parent && typeof window.parent.getAppVoiceSettings === 'function') {
+                    const pSettings = window.parent.getAppVoiceSettings();
+                    if (pSettings.frVoice) settings = pSettings;
+                } else {
+                    settings.frVoice = localStorage.getItem('app_fr_voice');
+                    settings.zhVoice = localStorage.getItem('app_zh_voice');
+                    settings.frSpeed = localStorage.getItem('app_fr_speed');
+                    settings.zhSpeed = localStorage.getItem('app_zh_speed');
+                }
+            } catch(e) {}
+        }
+
+        if (settings.frSpeed) frRate = parseFloat(settings.frSpeed);
+        if (settings.zhSpeed) zhRate = parseFloat(settings.zhSpeed);
+
+        if (settings.frVoice) {
+            frenchVoice = voices.find(v => v.name === settings.frVoice) || null;
+        } else {
+            frenchVoice = voices.find(v => v.lang.startsWith('fr') && v.name.includes('Microsoft') && v.name.includes('Online')) ||
+                          voices.find(v => v.lang.startsWith('fr') && v.name.includes('Microsoft')) ||
+                          voices.find(v => v.lang.startsWith('fr-')) || null;
+        }
+
+        if (settings.zhVoice) {
+            chineseVoice = voices.find(v => v.name === settings.zhVoice) || null;
+        } else {
+            chineseVoice = voices.find(v => (v.lang === 'zh-TW' || v.lang === 'zh-HK') && v.name.includes('Microsoft') && v.name.includes('Online')) ||
+                           voices.find(v => v.lang === 'zh-TW' && v.name.includes('Microsoft')) ||
+                           voices.find(v => v.lang === 'zh-TW') || null;
+        }
+
+        updateStatus("語音播放器準備就緒");
+    }
+
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+    }
+    setTimeout(loadVoices, 200);
+
+    // 播放法語 (單字/音標)
+    window.speakFrench = function(text) {
+        wakeUpAudio();
+        stopSequence();
+        clearTTSState();
+        synth.cancel();
+
+        updateStatus(`正在播放 (法語)：${text}`);
+        const utter = new SpeechSynthesisUtterance(text);
+        currentUtterance = utter;
+        activeUtterances.push(utter);
+        if (frenchVoice) utter.voice = frenchVoice;
+        utter.lang = 'fr-FR';
+        utter.rate = frRate;
+
+        setTimeout(() => {
+            synth.speak(utter);
+        }, 100);
+    };
+
+    // 建立播放清單
+    function buildPlaylist() {
+        playlist = [];
+        // 只朗讀目前可見的元素 (配合分類過濾功能)
+        const visibleGroups = document.querySelectorAll('.category-group:not(.hidden)');
+        visibleGroups.forEach(group => {
+            const elements = group.querySelectorAll('.read-item');
+            elements.forEach((el) => {
+                const isBadge = el.classList.contains('symbol-badge');
+                // 音標的發音使用其指定的 data-speak 屬性，或自身的 innerText
+                const text = isBadge ? (el.getAttribute('data-speak') || el.innerText.replace(/[\[\]]/g, '')) : el.innerText.trim();
+                if (!text) return;
+
+                const lang = el.getAttribute('data-lang') || 'zh';
+                playlist.push({
+                    index: playlist.length,
+                    element: el,
+                    text: text,
+                    lang: lang
+                });
+
+                const pIndex = playlist.length - 1;
+                el.style.cursor = 'pointer';
+                el.title = '點擊此處開始朗讀';
+                
+                el.onclick = (e) => {
+                    e.stopPropagation();
+                    wakeUpAudio();
+                    clearTTSState();
+                    synth.cancel();
+                    if (playlist.length === 0) buildPlaylist();
+                    currentIndex = pIndex;
+                    isPlayingSequence = true;
+                    if(btnPlaySeq) btnPlaySeq.innerHTML = '⏸ 暫停';
+                    speakNext();
+                };
+            });
+        });
+    }
+
+    // 循序朗讀邏輯
+    function speakNext() {
+        if (!isPlayingSequence || currentIndex >= playlist.length) {
+            stopSequence();
+            return;
+        }
+
+        const item = playlist[currentIndex];
+        playlist.forEach(p => p.element.classList.remove('reading-active'));
+        item.element.classList.add('reading-active');
+
+        item.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        let textToSpeak = item.text;
+        if (item.lang === 'zh') {
+            textToSpeak = '   ' + textToSpeak;
+        }
+
+        const utter = new SpeechSynthesisUtterance(textToSpeak);
+        currentUtterance = utter;
+        activeUtterances.push(utter);
+        if (activeUtterances.length > 20) activeUtterances.shift();
+
+        if (item.lang === 'fr') {
+            if (frenchVoice) utter.voice = frenchVoice;
+            utter.lang = 'fr-FR';
+            utter.rate = frRate;
+            updateStatus(`正在朗讀 (法語)：${item.text}`);
+        } else {
+            if (chineseVoice) utter.voice = chineseVoice;
+            utter.lang = 'zh-TW';
+            utter.rate = zhRate;
+            updateStatus(`正在朗讀 (中文)：${item.text}`);
+        }
+
+        utter.onend = () => {
+            if (!isPlayingSequence) return;
+            let delay = 600;
+            const textTrimmed = item.text.trim();
+            const lastChar = textTrimmed.slice(-1);
+            const isEndPunct = /[。！？…\.!\?：:，,]/.test(lastChar);
+
+            if (!isEndPunct) {
+                delay = 200;
+            } else if (playlist[currentIndex + 1] && playlist[currentIndex + 1].lang !== item.lang) {
+                delay = 800;
+            }
+
+            ttsTimeout = setTimeout(() => {
+                currentIndex++;
+                speakNext();
+            }, delay);
+        };
+
+        utter.onerror = (e) => {
+            console.error("TTS error:", e);
+            if (!isPlayingSequence) return;
+            ttsTimeout = setTimeout(() => {
+                currentIndex++;
+                speakNext();
+            }, 600);
+        };
+
+        setTimeout(() => {
+            if (isPlayingSequence) synth.speak(utter);
+        }, 100);
+    }
+
+    // 開始/暫停
+    window.toggleSequence = function() {
+        wakeUpAudio();
+        if (!isPlayingSequence) {
+            if (currentIndex > -1 && currentIndex < playlist.length && synth.paused) {
+                synth.resume();
+                isPlayingSequence = true;
+                btnPlaySeq.innerHTML = '⏸ 暫停';
+                updateStatus("繼續朗讀發音表...");
+                return;
+            }
+
+            clearTTSState();
+            synth.cancel();
+            buildPlaylist();
+            if (playlist.length === 0) return;
+
+            isPlayingSequence = true;
+            if (currentIndex < 0 || currentIndex >= playlist.length) {
+                currentIndex = 0;
+            }
+
+            btnPlaySeq.innerHTML = '⏸ 暫停';
+            speakNext();
+        } else {
+            if (synth.speaking && !synth.paused) {
+                synth.pause();
+                isPlayingSequence = false;
+                btnPlaySeq.innerHTML = '▶ 繼續';
+                updateStatus("朗讀已暫停");
+            }
+        }
+    };
+
+    window.stopSequence = function() {
+        clearTTSState();
+        synth.cancel();
+        isPlayingSequence = false;
+        currentIndex = -1;
+        playlist.forEach(p => p.element.classList.remove('reading-active'));
+        btnPlaySeq.innerHTML = '▶ 一鍵朗讀全頁';
+        updateStatus("已停止播放");
+    };
+
+    // 播放特定卡片 (音標 + 發音說明 + 單字)
+    window.playCard = function(btn) {
+        wakeUpAudio();
+        stopSequence();
+        clearTTSState();
+        synth.cancel();
+
+        const card = btn.closest('.phonetic-card');
+        const readItems = card.querySelectorAll('.read-item');
+        
+        playlist = [];
+        readItems.forEach(el => {
+            const isBadge = el.classList.contains('symbol-badge');
+            const text = isBadge ? (el.getAttribute('data-speak') || el.innerText.replace(/[\[\]]/g, '')) : el.innerText.trim();
+            if (!text) return;
+            playlist.push({
+                index: playlist.length,
+                element: el,
+                text: text,
+                lang: el.getAttribute('data-lang') || 'zh'
+            });
+        });
+
+        if (playlist.length === 0) return;
+        isPlayingSequence = true;
+        currentIndex = 0;
+        speakNext();
+    };
+
+    function updateStatus(text) {
+        if (ttsStatus) ttsStatus.textContent = text;
+    }
+
+    // 分類過濾
+    window.filterCategory = function(category) {
+        stopSequence();
+        
+        // 更新 Tab 按鈕樣式
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // 過濾內容
+        const groups = document.querySelectorAll('.category-group');
+        groups.forEach(group => {
+            if (category === 'all' || group.getAttribute('data-category') === category) {
+                group.classList.remove('hidden');
+            } else {
+                group.classList.add('hidden');
+            }
+        });
+
+        // 重新構建朗讀播放清單
+        buildPlaylist();
+    };
+
+    // 初始化播放清單
+    document.addEventListener('DOMContentLoaded', () => {
+        buildPlaylist();
+    });
+</script>
+</body>
+</html>

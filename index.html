@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法語聽力探索之旅</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-bg: #161e31;
+            --border-color: #1e2943;
+            --title-color: #ffffff;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --accent-primary: #10b981;
+            --accent-secondary: #6366f1;
+            --hover-bg: #1f2d4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        .layout {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+            position: absolute;
+            height: 100%;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--title-color);
+        }
+
+        .menu-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+            list-style: none;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--hover-bg);
+            border-left-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .settings-btn {
+            width: 100%;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .settings-btn:hover {
+            background-color: var(--hover-bg);
+            color: var(--text-primary);
+            border-color: var(--text-primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .hamburger-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 100;
+            background-color: rgba(22, 30, 49, 0.8);
+            backdrop-filter: blur(4px);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: background-color 0.2s;
+        }
+        
+        .hamburger-btn:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .content-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: var(--bg-color);
+        }
+
+        /* Settings Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--sidebar-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-select {
+            width: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-select:focus {
+            border-color: var(--accent-secondary);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-slider {
+            flex: 1;
+            accent-color: var(--accent-secondary);
+        }
+        
+        .slider-val {
+            width: 45px;
+            text-align: right;
+            font-family: monospace;
+            color: var(--accent-amber);
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: #0b0f19;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background-color 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #34d399;
+        }
+        
+        /* Mobile adjustment */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: absolute;
+                height: 100%;
+                left: 0;
+                transform: translateX(0); 
+            }
+            .sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">法語學習之旅</div>
+        </div>
+        <ul class="menu-list">
+            <li><a class="menu-item active" data-url="pronunciation.html">發音入門：法語發音指南</a></li>
+            <li><a class="menu-item" data-url="lesson1.html">第一課：Bonjour !</a></li>
+            <li><a class="menu-item" data-url="lesson2.html">第二課：Tu es fatigué ?</a></li>
+            <li><a class="menu-item" data-url="lesson3.html">第三課：Tu habites où ?</a></li>
+            <li><a class="menu-item" data-url="lesson4.html">第四課：Quel âge as-tu ?</a></li>
+            <li><a class="menu-item" data-url="lesson5.html">第五課：Au café</a></li>
+            <li><a class="menu-item" data-url="lesson6.html">第六課：Où est la gare ?</a></li>
+            <li><a class="menu-item" data-url="lesson7.html">第七課：À l'hôtel</a></li>
+            <li><a class="menu-item" data-url="lesson8.html">第八課：Prendre le métro et le train</a></li>
+            <li><a class="menu-item" data-url="lesson9.html">第九課：Faire des courses</a></li>
+            <li><a class="menu-item" data-url="lesson10.html">第十課：Quel temps fait-il ?</a></li>
+            <li><a class="menu-item" data-url="lesson11.html">第十一課：Une journée typique</a></li>
+            <li><a class="menu-item" data-url="lesson12.html">第十二課：Demander son chemin</a></li>
+            <li><a class="menu-item" data-url="lesson13.html">第十三課：Au restaurant</a></li>
+            <li><a class="menu-item" data-url="lesson14.html">第十四課：Les loisirs</a></li>
+            <li><a class="menu-item" data-url="lesson15.html">第十五課：Chez le médecin / urgences</a></li>
+            <li><a class="menu-item" data-url="lesson16.html">第十六課：Souvenirs et bilan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="settings-btn" class="settings-btn">⚙️ 語音設定</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <button id="hamburger-btn" class="hamburger-btn" title="收合/展開目錄">☰</button>
+        <iframe id="content-frame" class="content-frame" src="pronunciation.html"></iframe>
+    </main>
+</div>
+
+<!-- Settings Modal -->
+<div id="settings-modal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">⚙️ 語音設定</div>
+            <button id="close-modal" class="close-btn" title="關閉">&times;</button>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">法語發音角色</label>
+            <select id="fr-voice-select" class="form-select"></select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">法語播放速度</label>
+            <div class="slider-container">
+                <input type="range" id="fr-speed" class="form-slider" min="0.5" max="2.0" step="0.1" value="0.9">
+                <span id="fr-speed-val" class="slider-val">0.9x</span>
+            </div>
+        </div>
+        
+        <div style="height: 1px; background-color: var(--border-color); margin: 1.5rem 0;"></div>
+        
+        <div class="form-group">
+            <label class="form-label">中文發音角色 (台灣)</label>
+            <select id="zh-voice-select" class="form-select"></select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">中文播放速度</label>
+            <div class="slider-container">
+                <input type="range" id="zh-speed" class="form-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                <span id="zh-speed-val" class="slider-val">1.0x</span>
+            </div>
+        </div>
+        
+        <button id="save-settings" class="btn-primary">儲存設定</button>
+    </div>
+</div>
+
+<script>
+window.getAppVoiceSettings = function() {
+    return {
+        frVoice: localStorage.getItem('app_fr_voice'),
+        zhVoice: localStorage.getItem('app_zh_voice'),
+        frSpeed: localStorage.getItem('app_fr_speed'),
+        zhSpeed: localStorage.getItem('app_zh_speed')
+    };
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.getElementById('sidebar');
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const contentFrame = document.getElementById('content-frame');
+    const menuItems = document.querySelectorAll('.menu-item');
+    
+    // UI Elements for Settings
+    const settingsBtn = document.getElementById('settings-btn');
+    const settingsModal = document.getElementById('settings-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const saveSettingsBtn = document.getElementById('save-settings');
+    const frVoiceSelect = document.getElementById('fr-voice-select');
+    const frSpeedSlider = document.getElementById('fr-speed');
+    const frSpeedVal = document.getElementById('fr-speed-val');
+    const zhVoiceSelect = document.getElementById('zh-voice-select');
+    const zhSpeedSlider = document.getElementById('zh-speed');
+    const zhSpeedVal = document.getElementById('zh-speed-val');
+
+    let voices = [];
+    const synth = window.speechSynthesis;
+
+    // --- Sidebar Logic ---
+    hamburgerBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+    });
+
+    menuItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            // Remove active class from all
+            menuItems.forEach(i => i.classList.remove('active'));
+            // Add active to clicked
+            e.target.classList.add('active');
+            
+            // Load URL with params to bypass file:// restrictions
+            const url = e.target.getAttribute('data-url');
+            if(url) {
+                const frV = encodeURIComponent(localStorage.getItem('app_fr_voice') || '');
+                const zhV = encodeURIComponent(localStorage.getItem('app_zh_voice') || '');
+                const frS = encodeURIComponent(localStorage.getItem('app_fr_speed') || '0.9');
+                const zhS = encodeURIComponent(localStorage.getItem('app_zh_speed') || '1.0');
+                contentFrame.src = `${url}?frVoice=${frV}&zhVoice=${zhV}&frSpeed=${frS}&zhSpeed=${zhS}`;
+            }
+            
+            // On mobile, close sidebar after clicking
+            if(window.innerWidth <= 768) {
+                sidebar.classList.add('collapsed');
+            }
+        });
+    });
+
+    // Handle initial state of sidebar based on screen size
+    if (window.innerWidth <= 768) {
+        sidebar.classList.add('collapsed');
+    }
+
+    // --- Settings Logic ---
+    
+    // Load voices and populate selects
+    function populateVoiceList() {
+        voices = synth.getVoices();
+        
+        const prevFr = frVoiceSelect.value;
+        const prevZh = zhVoiceSelect.value;
+        
+        frVoiceSelect.innerHTML = '';
+        zhVoiceSelect.innerHTML = '';
+        
+        if (voices.length === 0) return;
+
+        // Filter voices
+        const frVoices = voices.filter(v => v.lang.startsWith('fr'));
+        const zhVoices = voices.filter(v => v.lang.startsWith('zh'));
+        
+        // Populate French
+        frVoices.forEach(voice => {
+            const option = document.createElement('option');
+            option.textContent = `${voice.name} (${voice.lang})`;
+            option.value = voice.name;
+            frVoiceSelect.appendChild(option);
+        });
+        
+        // Populate Chinese
+        zhVoices.forEach(voice => {
+            const option = document.createElement('option');
+            option.textContent = `${voice.name} (${voice.lang})`;
+            option.value = voice.name;
+            zhVoiceSelect.appendChild(option);
+        });
+        
+        // Restore selection if possible, otherwise load from storage/defaults
+        if (prevFr && frVoices.find(v => v.name === prevFr)) {
+            frVoiceSelect.value = prevFr;
+        }
+        if (prevZh && zhVoices.find(v => v.name === prevZh)) {
+            zhVoiceSelect.value = prevZh;
+        }
+        
+        // If this is the first load
+        if(!frVoiceSelect.value || !zhVoiceSelect.value) {
+             loadSettingsFromStorage();
+        }
+    }
+
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = populateVoiceList;
+    }
+    // Timeout as a fallback for browsers where voices aren't immediately available
+    setTimeout(populateVoiceList, 100);
+
+    // Default voice finding logic (prioritize Edge Online Natural voices)
+    function findBestFrenchVoice() {
+        return voices.find(v => v.lang.startsWith('fr') && v.name.includes('Microsoft') && v.name.includes('Online'))?.name ||
+               voices.find(v => v.lang.startsWith('fr') && v.name.includes('Microsoft'))?.name ||
+               voices.find(v => v.lang.startsWith('fr-'))?.name || '';
+    }
+
+    function findBestChineseVoice() {
+        return voices.find(v => (v.lang === 'zh-TW' || v.lang === 'zh-HK') && v.name.includes('Microsoft') && v.name.includes('Online'))?.name ||
+               voices.find(v => v.lang.startsWith('zh') && v.name.includes('Microsoft') && v.name.includes('Online'))?.name ||
+               voices.find(v => v.lang === 'zh-TW' && v.name.includes('Microsoft'))?.name ||
+               voices.find(v => v.lang === 'zh-TW')?.name || '';
+    }
+
+    function loadSettingsFromStorage() {
+        if (voices.length === 0) return; // Wait until voices are loaded
+
+        const savedFrVoice = localStorage.getItem('app_fr_voice');
+        const savedZhVoice = localStorage.getItem('app_zh_voice');
+        const savedFrSpeed = localStorage.getItem('app_fr_speed');
+        const savedZhSpeed = localStorage.getItem('app_zh_speed');
+
+        // Set values or defaults
+        frVoiceSelect.value = savedFrVoice || findBestFrenchVoice();
+        zhVoiceSelect.value = savedZhVoice || findBestChineseVoice();
+        
+        if (savedFrSpeed) {
+            frSpeedSlider.value = savedFrSpeed;
+            frSpeedVal.textContent = parseFloat(savedFrSpeed).toFixed(1) + 'x';
+        }
+        if (savedZhSpeed) {
+            zhSpeedSlider.value = savedZhSpeed;
+            zhSpeedVal.textContent = parseFloat(savedZhSpeed).toFixed(1) + 'x';
+        }
+    }
+
+    function saveSettingsToStorage() {
+        localStorage.setItem('app_fr_voice', frVoiceSelect.value);
+        localStorage.setItem('app_zh_voice', zhVoiceSelect.value);
+        localStorage.setItem('app_fr_speed', frSpeedSlider.value);
+        localStorage.setItem('app_zh_speed', zhSpeedSlider.value);
+        
+        // Reload iframe with new settings in URL
+        const frV = encodeURIComponent(frVoiceSelect.value || '');
+        const zhV = encodeURIComponent(zhVoiceSelect.value || '');
+        const frS = encodeURIComponent(frSpeedSlider.value || '0.9');
+        const zhS = encodeURIComponent(zhSpeedSlider.value || '1.0');
+        
+        let baseUrl = contentFrame.src.split('?')[0];
+        if (!baseUrl) baseUrl = 'pronunciation.html';
+        
+        contentFrame.src = `${baseUrl}?frVoice=${frV}&zhVoice=${zhV}&frSpeed=${frS}&zhSpeed=${zhS}`;
+        
+        settingsModal.classList.remove('show');
+    }
+
+    // Modal Events
+    settingsBtn.addEventListener('click', () => {
+        if(voices.length === 0) populateVoiceList();
+        loadSettingsFromStorage();
+        settingsModal.classList.add('show');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+        settingsModal.classList.remove('show');
+    });
+
+    settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) {
+            settingsModal.classList.remove('show');
+        }
+    });
+
+    saveSettingsBtn.addEventListener('click', saveSettingsToStorage);
+
+    // Slider display updates
+    frSpeedSlider.addEventListener('input', (e) => {
+        frSpeedVal.textContent = parseFloat(e.target.value).toFixed(1) + 'x';
+    });
+    zhSpeedSlider.addEventListener('input', (e) => {
+        zhSpeedVal.textContent = parseFloat(e.target.value).toFixed(1) + 'x';
+    });
+    
+    // To ensure defaults are set even if user never opens settings
+    setTimeout(() => {
+        if(!localStorage.getItem('app_fr_speed') && voices.length > 0) {
+            if(!localStorage.getItem('app_fr_voice')) localStorage.setItem('app_fr_voice', findBestFrenchVoice());
+            if(!localStorage.getItem('app_zh_voice')) localStorage.setItem('app_zh_voice', findBestChineseVoice());
+            if(!localStorage.getItem('app_fr_speed')) localStorage.setItem('app_fr_speed', '0.9');
+            if(!localStorage.getItem('app_zh_speed')) localStorage.setItem('app_zh_speed', '1.0');
+        }
+    }, 1500);
+
+    // Set initial iframe URL with params
+    const initialFr = encodeURIComponent(localStorage.getItem('app_fr_voice') || '');
+    const initialZh = encodeURIComponent(localStorage.getItem('app_zh_voice') || '');
+    const initialFrS = encodeURIComponent(localStorage.getItem('app_fr_speed') || '0.9');
+    const initialZhS = encodeURIComponent(localStorage.getItem('app_zh_speed') || '1.0');
+    contentFrame.src = `pronunciation.html?frVoice=${initialFr}&zhVoice=${initialZh}&frSpeed=${initialFrS}&zhSpeed=${initialZhS}`;
+});
+</script>
+</body>
+</html>
